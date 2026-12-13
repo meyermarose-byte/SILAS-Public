@@ -1,0 +1,3 @@
+# Optional wake-word assets
+
+The public snapshot retains the ONNX inference implementation but does not distribute model weights. To enable wake detection, obtain compatible `melspectrogram.onnx` and `embedding_model.onnx` from the [openWakeWord v0.5.1 release](https://github.com/dscripka/openWakeWord/releases/tag/v0.5.1), subject to upstream terms. Supply your own compatible classifier as `hey_silas.onnx` or configure `SILAS_WAKE_MODEL` to its local path. Set `SILAS_WAKE_ENABLED=1`. The original custom classifier is withheld pending provenance and redistribution review. Push-to-talk and typed input remain available.

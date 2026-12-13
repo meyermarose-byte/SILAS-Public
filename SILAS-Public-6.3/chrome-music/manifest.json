@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SILAS YouTube Music",
+  "version": "5.4.0",
+  "description": "Controls the YouTube Music player in this Chrome profile after local pairing.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:47753/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://music.youtube.com/*"],
+    "js": ["player.js"]
+  }],
+  "action": {"default_popup": "pair.html"}
+}

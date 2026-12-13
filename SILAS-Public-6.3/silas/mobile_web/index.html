@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/app.css">
+  <title>SILAS</title>
+  <script src="/app.js" defer></script>
+</head>
+<body data-state="disconnected">
+  <main>
+    <header>
+      <h1>SILAS</h1>
+      <button id="settings" aria-label="Open settings">Settings</button>
+    </header>
+    <section class="presence" aria-label="SILAS status">
+      <div class="iris" aria-hidden="true"></div>
+      <p id="status" role="status">Connecting…</p>
+      <button id="reconnect" hidden>Reconnect</button>
+      <button id="update" hidden>Apply update</button>
+    </section>
+    <section id="pairing" hidden>
+      <h2>Pair this iPhone</h2>
+      <p>For home-screen use, add SILAS from Safari first. Open the installed app and enter the link or code shown in SILAS on Windows.</p>
+      <form id="pair-form">
+        <label for="code">Pairing link or code</label>
+        <input id="code" required maxlength="256" autocapitalize="none" autocomplete="off" spellcheck="false">
+        <button>Pair device</button>
+      </form>
+      <button id="copy-code" hidden>Copy pairing code</button>
+    </section>
+    <section id="conversation" hidden>
+      <div id="transcript" role="log" aria-label="Conversation transcript"></div>
+      <form id="text-form">
+        <input id="message" placeholder="Message SILAS" aria-label="Message SILAS" maxlength="4000" required enterkeyhint="send">
+        <button id="send">Send</button>
+      </form>
+      <button id="talk" class="talk">Talk</button>
+      <div class="controls">
+        <button id="stop" disabled>Stop / cancel</button>
+        <button id="new">New conversation</button>
+      </div>
+    </section>
+    <dialog id="preferences">
+      <h2>Settings</h2>
+      <p id="version">SILAS is connecting.</p>
+      <label><input id="mute" type="checkbox"> Mute voice replies on this phone</label>
+      <p>Use your iPhone’s audio output controls for Bluetooth headphones or speakers.</p>
+      <form method="dialog"><button>Done</button></form>
+    </dialog>
+  </main>
+</body>
+</html>
